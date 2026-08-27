@@ -13,9 +13,7 @@
 #pragma clang diagnostic ignored "-Wreturn-type-c-linkage"
 #endif
 
-CHAISCRIPT_MODULE_EXPORT chaiscript::ModulePtr create_chaiscript_module_chaiscript_stdlib() {
-  return chaiscript::Std_Lib::library();
-}
+CHAISCRIPT_MODULE_EXPORT chaiscript::ModulePtr create_chaiscript_module_chaiscript_stdlib() { __builtin_trap() /* STUB: not implemented */; }
 
 #ifdef __llvm__
 #pragma clang diagnostic pop

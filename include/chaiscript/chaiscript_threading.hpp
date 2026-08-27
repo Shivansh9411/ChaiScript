@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -66,13 +68,21 @@ namespace chaiscript::detail::threading {
 
     ~Thread_Storage() { t().erase(this); }
 
-    inline const T *operator->() const noexcept { return &(t()[this]); }
+    inline const T *operator->() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    inline const T &operator*() const noexcept { return t()[this]; }
+    inline const T &operator*() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    inline T *operator->() noexcept { return &(t()[this]); }
+    inline T *operator->() noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    inline T &operator*() noexcept { return t()[this]; }
+    inline T &operator*() noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void *m_key;
 
@@ -80,9 +90,8 @@ namespace chaiscript::detail::threading {
     /// todo: is it valid to make this noexcept? The allocation could fail, but if it
     /// does there is no possible way to recover
     static std::unordered_map<const void *, T> &t() noexcept {
-      static thread_local std::unordered_map<const void *, T> my_t;
-      return my_t;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
 #else // threading disabled

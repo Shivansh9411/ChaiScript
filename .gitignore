@@ -4,3 +4,5 @@
 .buckconfig.local
 BUCKAROO_DEPS
 /build
+
+compile_commands.json

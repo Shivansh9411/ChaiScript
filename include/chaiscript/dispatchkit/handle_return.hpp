@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -86,27 +88,37 @@ namespace chaiscript {
 
       template<typename Ret>
       struct Handle_Return<Ret *&> {
-        static Boxed_Value handle(Ret *p) { return Boxed_Value(p, true); }
+        static Boxed_Value handle(Ret *p) {
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
 
       template<typename Ret>
       struct Handle_Return<const Ret *&> {
-        static Boxed_Value handle(const Ret *p) { return Boxed_Value(p, true); }
+        static Boxed_Value handle(const Ret *p) {
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
 
       template<typename Ret>
       struct Handle_Return<Ret *> {
-        static Boxed_Value handle(Ret *p) { return Boxed_Value(p, true); }
+        static Boxed_Value handle(Ret *p) {
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
 
       template<typename Ret>
       struct Handle_Return<const Ret *> {
-        static Boxed_Value handle(const Ret *p) { return Boxed_Value(p, true); }
+        static Boxed_Value handle(const Ret *p) {
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
 
       template<typename Ret>
       struct Handle_Return<std::shared_ptr<Ret> &> {
-        static Boxed_Value handle(const std::shared_ptr<Ret> &r) { return Boxed_Value(r, true); }
+        static Boxed_Value handle(const std::shared_ptr<Ret> &r) {
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
 
       template<typename Ret>
@@ -126,16 +138,16 @@ namespace chaiscript {
       struct Handle_Return_Ref {
         template<typename T>
         static Boxed_Value handle(T &&r) {
-          return Boxed_Value(std::cref(r), false);
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
 
       template<typename Ret>
       struct Handle_Return_Ref<Ret, true> {
         template<typename T>
         static Boxed_Value handle(T &&r) {
-          return Boxed_Value(typename std::remove_reference<decltype(r)>::type{r}, true);
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
 
       template<typename Ret>
@@ -144,17 +156,23 @@ namespace chaiscript {
 
       template<typename Ret>
       struct Handle_Return<const Ret> {
-        static Boxed_Value handle(Ret r) { return Boxed_Value(std::move(r)); }
+        static Boxed_Value handle(Ret r) {
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
 
       template<typename Ret>
       struct Handle_Return<Ret &> {
-        static Boxed_Value handle(Ret &r) { return Boxed_Value(std::ref(r)); }
+        static Boxed_Value handle(Ret &r) {
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
 
       template<>
       struct Handle_Return<Boxed_Value> {
-        static Boxed_Value handle(const Boxed_Value &r) noexcept { return r; }
+        static Boxed_Value handle(const Boxed_Value &r) noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
 
       template<>
@@ -174,7 +192,9 @@ namespace chaiscript {
        */
       template<>
       struct Handle_Return<Boxed_Number> {
-        static Boxed_Value handle(const Boxed_Number &r) noexcept { return r.bv; }
+        static Boxed_Value handle(const Boxed_Number &r) noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
 
       template<>
@@ -186,7 +206,9 @@ namespace chaiscript {
        */
       template<>
       struct Handle_Return<void> {
-        static Boxed_Value handle() { return void_var(); }
+        static Boxed_Value handle() {
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     } // namespace detail
   } // namespace dispatch

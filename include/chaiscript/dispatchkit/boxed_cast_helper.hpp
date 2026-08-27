@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -32,46 +34,30 @@ namespace chaiscript {
 
     template<typename T>
     static const T *verify_type_no_throw(const Boxed_Value &ob, const std::type_info &ti, const T *ptr) {
-      if (ob.get_type_info() == ti) {
-        return ptr;
-      } else {
-        throw chaiscript::detail::exception::bad_any_cast();
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<typename T>
     static T *verify_type_no_throw(const Boxed_Value &ob, const std::type_info &ti, T *ptr) {
-      if (!ob.is_const() && ob.get_type_info() == ti) {
-        return ptr;
-      } else {
-        throw chaiscript::detail::exception::bad_any_cast();
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<typename T>
     static const T *verify_type(const Boxed_Value &ob, const std::type_info &ti, const T *ptr) {
-      if (ob.get_type_info().bare_equal_type_info(ti)) {
-        return throw_if_null(ptr);
-      } else {
-        throw chaiscript::detail::exception::bad_any_cast();
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<typename T>
     static T *verify_type(const Boxed_Value &ob, const std::type_info &ti, T *ptr) {
-      if (!ob.is_const() && ob.get_type_info().bare_equal_type_info(ti)) {
-        return throw_if_null(ptr);
-      } else {
-        throw chaiscript::detail::exception::bad_any_cast();
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// Generic Cast_Helper_Inner, for casting to any type
     template<typename Result>
     struct Cast_Helper_Inner {
       static Result cast(const Boxed_Value &ob, const Type_Conversions_State *) {
-        return *static_cast<const Result *>(verify_type(ob, typeid(Result), ob.get_const_ptr()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     template<typename Result>
@@ -82,16 +68,16 @@ namespace chaiscript {
     template<typename Result>
     struct Cast_Helper_Inner<const Result *> {
       static const Result *cast(const Boxed_Value &ob, const Type_Conversions_State *) {
-        return static_cast<const Result *>(verify_type_no_throw(ob, typeid(Result), ob.get_const_ptr()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Cast_Helper_Inner for casting to a * type
     template<typename Result>
     struct Cast_Helper_Inner<Result *> {
       static Result *cast(const Boxed_Value &ob, const Type_Conversions_State *) {
-        return static_cast<Result *>(verify_type_no_throw(ob, typeid(Result), ob.get_ptr()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     template<typename Result>
@@ -106,24 +92,24 @@ namespace chaiscript {
     template<typename Result>
     struct Cast_Helper_Inner<const Result &> {
       static const Result &cast(const Boxed_Value &ob, const Type_Conversions_State *) {
-        return *static_cast<const Result *>(verify_type(ob, typeid(Result), ob.get_const_ptr()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Cast_Helper_Inner for casting to a & type
     template<typename Result>
     struct Cast_Helper_Inner<Result &> {
       static Result &cast(const Boxed_Value &ob, const Type_Conversions_State *) {
-        return *static_cast<Result *>(verify_type(ob, typeid(Result), ob.get_ptr()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Cast_Helper_Inner for casting to a && type
     template<typename Result>
     struct Cast_Helper_Inner<Result &&> {
       static Result &&cast(const Boxed_Value &ob, const Type_Conversions_State *) {
-        return std::move(*static_cast<Result *>(verify_type(ob, typeid(Result), ob.get_ptr())));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Cast_Helper_Inner for casting to a std::unique_ptr<> && type
@@ -156,19 +142,17 @@ namespace chaiscript {
     /// Cast_Helper_Inner for casting to a std::shared_ptr<> type
     template<typename Result>
     struct Cast_Helper_Inner<std::shared_ptr<Result>> {
-      static auto cast(const Boxed_Value &ob, const Type_Conversions_State *) { return ob.get().cast<std::shared_ptr<Result>>(); }
+      static auto cast(const Boxed_Value &ob, const Type_Conversions_State *) {
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Cast_Helper_Inner for casting to a std::shared_ptr<const> type
     template<typename Result>
     struct Cast_Helper_Inner<std::shared_ptr<const Result>> {
       static auto cast(const Boxed_Value &ob, const Type_Conversions_State *) {
-        if (!ob.get_type_info().is_const()) {
-          return std::const_pointer_cast<const Result>(ob.get().cast<std::shared_ptr<Result>>());
-        } else {
-          return ob.get().cast<std::shared_ptr<const Result>>();
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Cast_Helper_Inner for casting to a const std::shared_ptr<> & type
@@ -184,9 +168,8 @@ namespace chaiscript {
     struct Cast_Helper_Inner<std::shared_ptr<Result> &> {
       static_assert(!std::is_const<Result>::value, "Non-const reference to std::shared_ptr<const T> is not supported");
       static auto cast(const Boxed_Value &ob, const Type_Conversions_State *) {
-        std::shared_ptr<Result> &res = ob.get().cast<std::shared_ptr<Result>>();
-        return ob.pointer_sentinel(res);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Cast_Helper_Inner for casting to a const std::shared_ptr<const> & type
@@ -201,15 +184,17 @@ namespace chaiscript {
     /// Cast_Helper_Inner for casting to a Boxed_Value type
     template<>
     struct Cast_Helper_Inner<Boxed_Value> {
-      static Boxed_Value cast(const Boxed_Value &ob, const Type_Conversions_State *) { return ob; }
+      static Boxed_Value cast(const Boxed_Value &ob, const Type_Conversions_State *) {
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Cast_Helper_Inner for casting to a Boxed_Value & type
     template<>
     struct Cast_Helper_Inner<Boxed_Value &> {
       static std::reference_wrapper<Boxed_Value> cast(const Boxed_Value &ob, const Type_Conversions_State *) {
-        return std::ref(const_cast<Boxed_Value &>(ob));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Cast_Helper_Inner for casting to a const Boxed_Value & type
@@ -250,8 +235,8 @@ namespace chaiscript {
     template<typename T>
     struct Cast_Helper {
       static decltype(auto) cast(const Boxed_Value &ob, const Type_Conversions_State *t_conversions) {
-        return (Cast_Helper_Inner<T>::cast(ob, t_conversions));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   } // namespace detail
 

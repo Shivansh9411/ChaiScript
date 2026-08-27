@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef CHAISCRIPT_FUNCTION_SIGNATURE_HPP
 #define CHAISCRIPT_FUNCTION_SIGNATURE_HPP
 
@@ -17,7 +19,8 @@ namespace chaiscript::dispatch::detail {
     constexpr static const bool is_noexcept = IsNoExcept;
     template<typename T>
     constexpr Function_Signature(T &&) noexcept {
-    }
+    
+}
     constexpr Function_Signature() noexcept = default;
   };
 
@@ -132,17 +135,8 @@ namespace chaiscript::dispatch::detail {
 
   template<typename Func>
   auto function_signature(const Func &f) {
-    if constexpr (has_call_operator<Func>::value) {
-      return Function_Signature<typename decltype(Function_Signature{&std::decay_t<Func>::operator()})::Return_Type,
-                                typename decltype(Function_Signature{&std::decay_t<Func>::operator()})::Param_Types,
-                                decltype(Function_Signature{&std::decay_t<Func>::operator()})::is_noexcept,
-                                false,
-                                false,
-                                true>{};
-    } else {
-      return Function_Signature{f};
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 } // namespace chaiscript::dispatch::detail
 

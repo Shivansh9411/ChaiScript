@@ -1,3 +1,4 @@
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -40,7 +41,8 @@ namespace chaiscript {
           : std::range_error("Function dispatch arity mismatch")
           , got(t_got)
           , expected(t_expected) {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       arity_error(const arity_error &) = default;
 
@@ -59,9 +61,8 @@ namespace chaiscript {
        */
       template<typename Ret, typename... Params>
       std::vector<Type_Info> build_param_type_list(Ret (*)(Params...)) {
-        /// \note somehow this is responsible for a large part of the code generation
-        return {user_type<Ret>(), user_type<Params>()...};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       /**
        * Used by Proxy_Function_Impl to determine if it is equivalent to another
@@ -70,14 +71,8 @@ namespace chaiscript {
        */
       template<typename Ret, typename... Params>
       bool compare_types_cast(Ret (*)(Params...), const chaiscript::Function_Params &params, const Type_Conversions_State &t_conversions) noexcept {
-        try {
-          std::vector<Boxed_Value>::size_type i = 0;
-          (boxed_cast<Params>(params[i++], &t_conversions), ...);
-          return true;
-        } catch (const exception::bad_boxed_cast &) {
-          return false;
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template<typename Callable, typename Ret, typename... Params, size_t... I>
       Ret call_func_impl(Ret (*)(Params...),

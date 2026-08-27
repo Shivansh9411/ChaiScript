@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -832,7 +834,8 @@ namespace chaiscript {
                            std::move(t_usepaths),
                            std::move(t_opts),
                            std::find(t_lib_opts.begin(), t_lib_opts.end(), Library_Options::No_IO) != t_lib_opts.end()) {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 } // namespace chaiscript
 

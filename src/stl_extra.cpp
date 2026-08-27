@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -25,11 +27,7 @@
 #endif
 
 CHAISCRIPT_MODULE_EXPORT chaiscript::ModulePtr create_chaiscript_module_stl_extra() {
-  auto module = std::make_shared<chaiscript::Module>();
-  chaiscript::bootstrap::standard_library::list_type<std::list<chaiscript::Boxed_Value>>("List", *module);
-  chaiscript::bootstrap::standard_library::vector_type<std::vector<uint16_t>>("u16vector", *module);
-  module->add(chaiscript::vector_conversion<std::vector<uint16_t>>());
-  return module;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #ifdef __llvm__

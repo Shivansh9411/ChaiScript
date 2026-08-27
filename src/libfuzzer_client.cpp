@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -27,28 +29,19 @@
 #else
 
 char *mystrdup(const char *s) {
-  size_t len = strlen(s); // Space for length plus nul
-  char *d = static_cast<char *>(malloc(len + 1));
-  if (d == nullptr) {
-    return nullptr;
-  } // No memory
-#ifdef CHAISCRIPT_MSVC
-  strcpy_s(d, len + 1, s); // Copy the characters
-#else
-  strncpy(d, s, len + 1); // Copy the characters
-#endif
-  return d; // Return the new string
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 char *readline(const char *p) {
-  std::string retval;
-  std::cout << p;
-  std::getline(std::cin, retval);
-  return std::cin.eof() ? nullptr : mystrdup(retval.c_str());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
-void add_history(const char * /*unused*/) {}
-void using_history() {}
+void add_history(const char * /*unused*/) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+void using_history() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
 void *cast_module_symbol(std::vector<std::string> (*t_path)()) {

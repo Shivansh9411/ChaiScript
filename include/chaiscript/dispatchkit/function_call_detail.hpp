@@ -28,32 +28,12 @@ namespace chaiscript::dispatch::detail {
   struct Build_Function_Caller_Helper {
     Build_Function_Caller_Helper(std::vector<Const_Proxy_Function> t_funcs, const Type_Conversions *t_conversions)
         : m_funcs(std::move(t_funcs))
-        , m_conversions(t_conversions) {
-    }
+        , m_conversions(t_conversions) { __builtin_trap() /* STUB: not implemented */; }
 
-    Ret call(const chaiscript::Function_Params &params, const Type_Conversions_State &t_state) {
-      if constexpr (std::is_arithmetic_v<Ret> && !std::is_same_v<std::remove_cv_t<std::remove_reference_t<Ret>>, bool>) {
-        return Boxed_Number(dispatch::dispatch(m_funcs, params, t_state)).get_as<Ret>();
-      } else if constexpr (std::is_same_v<void, Ret>) {
-        dispatch::dispatch(m_funcs, params, t_state);
-      } else {
-        return boxed_cast<Ret>(dispatch::dispatch(m_funcs, params, t_state), &t_state);
-      }
-    }
+    Ret call(const chaiscript::Function_Params &params, const Type_Conversions_State &t_state) { __builtin_trap() /* STUB: not implemented */; }
 
     template<typename... P>
-    Ret operator()(P &&...param) {
-      std::array<Boxed_Value, sizeof...(P)> params{box<P>(std::forward<P>(param))...};
-
-      if (m_conversions) {
-        Type_Conversions_State state(*m_conversions, m_conversions->conversion_saves());
-        return call(chaiscript::Function_Params{params}, state);
-      } else {
-        Type_Conversions conv;
-        Type_Conversions_State state(conv, conv.conversion_saves());
-        return call(chaiscript::Function_Params{params}, state);
-      }
-    }
+    Ret operator()(P &&...param) { __builtin_trap() /* STUB: not implemented */; }
 
     template<typename T>
     struct is_shared_ptr : std::false_type {};
@@ -62,22 +42,7 @@ namespace chaiscript::dispatch::detail {
     struct is_shared_ptr<std::shared_ptr<T>> : std::true_type {};
 
     template<typename P, typename Q>
-    static Boxed_Value box(Q &&q) {
-      using bare_p = std::remove_cv_t<std::remove_reference_t<P>>;
-      if constexpr (std::is_same_v<chaiscript::Boxed_Value, std::decay_t<Q>>) {
-        return std::forward<Q>(q);
-      } else if constexpr (is_shared_ptr<bare_p>::value) {
-        // Pass shared_ptr arguments through by value rather than wrapping a
-        // reference. Boxed_Value's shared_ptr-aware overloads then record the
-        // bare type as the pointee, allowing dispatch to a C++ function that
-        // takes the same shared_ptr<T> on the other side.
-        return Boxed_Value(bare_p(std::forward<Q>(q)));
-      } else if constexpr (std::is_reference_v<P>) {
-        return Boxed_Value(std::ref(std::forward<Q>(q)));
-      } else {
-        return Boxed_Value(std::forward<Q>(q));
-      }
-    }
+    static Boxed_Value box(Q &&q) { __builtin_trap() /* STUB: not implemented */; }
 
     std::vector<Const_Proxy_Function> m_funcs;
     const Type_Conversions *m_conversions;
@@ -86,25 +51,7 @@ namespace chaiscript::dispatch::detail {
   /// \todo what happens if t_conversions is deleted out from under us?!
   template<typename Ret, typename... Params>
   std::function<Ret(Params...)>
-  build_function_caller_helper(Ret(Params...), const std::vector<Const_Proxy_Function> &funcs, const Type_Conversions_State *t_conversions) {
-    /*
-    if (funcs.size() == 1)
-    {
-      std::shared_ptr<const Proxy_Function_Impl<Ret (Params...)>> pfi =
-        std::dynamic_pointer_cast<const Proxy_Function_Impl<Ret (Params...)> >
-          (funcs[0]);
-
-      if (pfi)
-      {
-        return pfi->internal_function();
-      }
-      // looks like this either wasn't a Proxy_Function_Impl or the types didn't match
-      // we cannot make any other guesses or assumptions really, so continuing
-    }
-  */
-
-    return std::function<Ret(Params...)>(Build_Function_Caller_Helper<Ret, Params...>(funcs, t_conversions ? t_conversions->get() : nullptr));
-  }
+  build_function_caller_helper(Ret(Params...), const std::vector<Const_Proxy_Function> &funcs, const Type_Conversions_State *t_conversions) { __builtin_trap() /* STUB: not implemented */; }
 } // namespace chaiscript::dispatch::detail
 
 #endif

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -16,20 +18,21 @@ namespace chaiscript {
       struct Constructor {
         template<typename... Inner>
         std::shared_ptr<Class> operator()(Inner &&...inner) const {
-          return std::make_shared<Class>(std::forward<Inner>(inner)...);
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
 
       template<typename Ret, typename Class, typename... Param>
       struct Const_Caller {
         explicit Const_Caller(Ret (Class::*t_func)(Param...) const)
             : m_func(t_func) {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template<typename... Inner>
         Ret operator()(const Class &o, Inner &&...inner) const {
-          return (o.*m_func)(std::forward<Inner>(inner)...);
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         Ret (Class::*m_func)(Param...) const;
       };
@@ -38,12 +41,13 @@ namespace chaiscript {
       struct Fun_Caller {
         explicit Fun_Caller(Ret (*t_func)(Param...))
             : m_func(t_func) {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template<typename... Inner>
         Ret operator()(Inner &&...inner) const {
-          return (m_func)(std::forward<Inner>(inner)...);
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         Ret (*m_func)(Param...);
       };
@@ -52,12 +56,13 @@ namespace chaiscript {
       struct Caller {
         explicit Caller(Ret (Class::*t_func)(Param...))
             : m_func(t_func) {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template<typename... Inner>
         Ret operator()(Class &o, Inner &&...inner) const {
-          return (o.*m_func)(std::forward<Inner>(inner)...);
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         Ret (Class::*m_func)(Param...);
       };

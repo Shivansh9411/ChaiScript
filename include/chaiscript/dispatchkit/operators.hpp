@@ -16,169 +16,103 @@
 
 namespace chaiscript::bootstrap::operators {
   template<typename T, typename ModuleType>
-  void assign(ModuleType &m) {
-    m.add(chaiscript::fun([](T &lhs, const T &rhs) -> T & { return lhs = rhs; }), "=");
-  }
+  void assign(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void assign_bitwise_and(ModuleType &m) {
-    m.add(chaiscript::fun([](T &lhs, const T &rhs) -> T & { return lhs &= rhs; }), "&=");
-  }
+  void assign_bitwise_and(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void assign_xor(ModuleType &m) {
-    m.add(chaiscript::fun([](T &lhs, const T &rhs) -> T & { return lhs ^= rhs; }), "^=");
-  }
+  void assign_xor(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void assign_bitwise_or(ModuleType &m) {
-    m.add(chaiscript::fun([](T &lhs, const T &rhs) -> T & { return lhs |= rhs; }), "|=");
-  }
+  void assign_bitwise_or(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void assign_difference(ModuleType &m) {
-    m.add(chaiscript::fun([](T &lhs, const T &rhs) -> T & { return lhs -= rhs; }), "-=");
-  }
+  void assign_difference(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void assign_left_shift(ModuleType &m) {
-    m.add(chaiscript::fun([](T &lhs, const T &rhs) -> T & { return lhs <<= rhs; }), "<<=");
-  }
+  void assign_left_shift(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void assign_product(ModuleType &m) {
-    m.add(chaiscript::fun([](T &lhs, const T &rhs) -> T & { return lhs <<= rhs; }), "*=");
-  }
+  void assign_product(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void assign_quotient(ModuleType &m) {
-    m.add(chaiscript::fun([](T &lhs, const T &rhs) -> T & { return lhs /= rhs; }), "/=");
-  }
+  void assign_quotient(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void assign_remainder(ModuleType &m) {
-    m.add(chaiscript::fun([](T &lhs, const T &rhs) -> T & { return lhs %= rhs; }), "%=");
-  }
+  void assign_remainder(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void assign_right_shift(ModuleType &m) {
-    m.add(chaiscript::fun([](T &lhs, const T &rhs) -> T & { return lhs >>= rhs; }), ">>=");
-  }
+  void assign_right_shift(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void assign_sum(ModuleType &m) {
-    m.add(chaiscript::fun([](T &lhs, const T &rhs) -> T & { return lhs += rhs; }), "+=");
-  }
+  void assign_sum(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void prefix_decrement(ModuleType &m) {
-    m.add(chaiscript::fun([](T &lhs) -> T & { return --lhs; }), "--");
-  }
+  void prefix_decrement(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void prefix_increment(ModuleType &m) {
-    m.add(chaiscript::fun([](T &lhs) -> T & { return ++lhs; }), "++");
-  }
+  void prefix_increment(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void equal(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs == rhs; }), "==");
-  }
+  void equal(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void greater_than(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs > rhs; }), ">");
-  }
+  void greater_than(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void greater_than_equal(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs >= rhs; }), ">=");
-  }
+  void greater_than_equal(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void less_than(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs < rhs; }), "<");
-  }
+  void less_than(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void less_than_equal(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs <= rhs; }), "<=");
-  }
+  void less_than_equal(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void logical_compliment(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs) { return !lhs; }), "!");
-  }
+  void logical_compliment(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void not_equal(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs != rhs; }), "!=");
-  }
+  void not_equal(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void addition(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs + rhs; }), "+");
-  }
+  void addition(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void unary_plus(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs) { return +lhs; }), "+");
-  }
+  void unary_plus(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void subtraction(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs - rhs; }), "-");
-  }
+  void subtraction(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void unary_minus(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs) { return -lhs; }), "-");
-  }
+  void unary_minus(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void bitwise_and(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs & rhs; }), "&");
-  }
+  void bitwise_and(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void bitwise_compliment(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs) { return ~lhs; }), "~");
-  }
+  void bitwise_compliment(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void bitwise_xor(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs ^ rhs; }), "^");
-  }
+  void bitwise_xor(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void bitwise_or(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs | rhs; }), "|");
-  }
+  void bitwise_or(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void division(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs / rhs; }), "/");
-  }
+  void division(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void left_shift(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs << rhs; }), "<<");
-  }
+  void left_shift(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void multiplication(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs * rhs; }), "*");
-  }
+  void multiplication(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void remainder(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs % rhs; }), "%");
-  }
+  void remainder(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename T, typename ModuleType>
-  void right_shift(ModuleType &m) {
-    m.add(chaiscript::fun([](const T &lhs, const T &rhs) { return lhs >> rhs; }), ">>");
-  }
+  void right_shift(ModuleType &m) { __builtin_trap() /* STUB: not implemented */; }
 } // namespace chaiscript::bootstrap::operators
 
 #endif

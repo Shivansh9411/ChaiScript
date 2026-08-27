@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -34,23 +36,28 @@ namespace chaiscript {
           : from(t_from)
           , to(&t_to)
           , m_what(std::move(t_what)) {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       bad_boxed_cast(Type_Info t_from, const std::type_info &t_to) noexcept
           : from(t_from)
           , to(&t_to)
           , m_what("Cannot perform boxed_cast") {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       explicit bad_boxed_cast(utility::Static_String t_what) noexcept
           : m_what(std::move(t_what)) {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       bad_boxed_cast(const bad_boxed_cast &) noexcept = default;
       ~bad_boxed_cast() noexcept override = default;
 
       /// \brief Description of what error occurred
-      const char *what() const noexcept override { return m_what.c_str(); }
+      const char *what() const noexcept override {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       Type_Info from; ///< Type_Info contained in the Boxed_Value
       const std::type_info *to = nullptr; ///< std::type_info of the desired (but failed) result type

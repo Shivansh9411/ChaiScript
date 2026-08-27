@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // From github.com/nbsdx/SimpleJSON.
 // Released under the DWTFYW PL
 //
@@ -45,72 +47,79 @@ namespace chaiscript::json {
         = std::variant<std::nullptr_t, chaiscript::utility::QuickFlatMap<std::string, JSON>, std::vector<JSON>, std::string, double, std::int64_t, bool>;
 
     struct Internal {
-      explicit Internal(std::nullptr_t) {}
+      explicit Internal(std::nullptr_t) {
+    __builtin_trap() /* STUB: not implemented */;
+}
       Internal() = default;
       Internal(const Class c)
           : d(make_type(c)) {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       template<typename T>
       explicit Internal(T t)
           : d(std::move(t)) {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       static Data make_type(const Class c) {
-        switch (c) {
-          case Class::Null:
-            return nullptr;
-          case Class::Object:
-            return chaiscript::utility::QuickFlatMap<std::string, JSON>{};
-          case Class::Array:
-            return std::vector<JSON>{};
-          case Class::String:
-            return std::string{};
-          case Class::Floating:
-            return double{};
-          case Class::Integral:
-            return std::int64_t{};
-          case Class::Boolean:
-            return bool{};
-        }
-        throw std::runtime_error("unknown type");
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void set_type(Class c) {
-        if (type() != c) {
-          d = make_type(c);
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-      [[nodiscard]] Class type() const noexcept { return Class(d.index()); }
+      [[nodiscard]] Class type() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template<auto ClassValue, typename Visitor, typename Or>
       decltype(auto) visit_or(Visitor &&visitor, Or &&other) const {
-        if (type() == Class(ClassValue)) {
-          return visitor(std::get<static_cast<std::size_t>(ClassValue)>(d));
-        } else {
-          return other();
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template<auto ClassValue>
       auto &get_set_type() {
-        set_type(ClassValue);
-        return (std::get<static_cast<std::size_t>(ClassValue)>(d));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-      auto &Map() { return get_set_type<Class::Object>(); }
-      auto &Vector() { return get_set_type<Class::Array>(); }
-      auto &String() { return get_set_type<Class::String>(); }
-      auto &Int() { return get_set_type<Class::Integral>(); }
-      auto &Float() { return get_set_type<Class::Floating>(); }
-      auto &Bool() { return get_set_type<Class::Boolean>(); }
+      auto &Map() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+      auto &Vector() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+      auto &String() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+      auto &Int() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+      auto &Float() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+      auto &Bool() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-      [[nodiscard]] auto Map() const noexcept { return std::get_if<static_cast<std::size_t>(Class::Object)>(&d); }
-      [[nodiscard]] auto Vector() const noexcept { return std::get_if<static_cast<std::size_t>(Class::Array)>(&d); }
-      [[nodiscard]] auto String() const noexcept { return std::get_if<static_cast<std::size_t>(Class::String)>(&d); }
-      [[nodiscard]] auto Int() const noexcept { return std::get_if<static_cast<std::size_t>(Class::Integral)>(&d); }
-      [[nodiscard]] auto Float() const noexcept { return std::get_if<static_cast<std::size_t>(Class::Floating)>(&d); }
-      [[nodiscard]] auto Bool() const noexcept { return std::get_if<static_cast<std::size_t>(Class::Boolean)>(&d); }
+      [[nodiscard]] auto Map() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+      [[nodiscard]] auto Vector() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+      [[nodiscard]] auto String() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+      [[nodiscard]] auto Int() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+      [[nodiscard]] auto Float() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+      [[nodiscard]] auto Bool() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       Data d{nullptr};
     };
@@ -125,13 +134,24 @@ namespace chaiscript::json {
     public:
       JSONWrapper(Container *val)
           : object(val) {
-      }
-      JSONWrapper(std::nullptr_t) {}
+    __builtin_trap() /* STUB: not implemented */;
+}
+      JSONWrapper(std::nullptr_t) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-      Container::iterator begin() { return object ? object->begin() : typename Container::iterator(); }
-      Container::iterator end() { return object ? object->end() : typename Container::iterator(); }
-      [[nodiscard]] Container::const_iterator begin() const { return object ? object->begin() : typename Container::iterator(); }
-      [[nodiscard]] Container::const_iterator end() const { return object ? object->end() : typename Container::iterator(); }
+      Container::iterator begin() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+      Container::iterator end() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+      [[nodiscard]] Container::const_iterator begin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+      [[nodiscard]] Container::const_iterator end() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     template<typename Container>
@@ -141,118 +161,122 @@ namespace chaiscript::json {
     public:
       JSONConstWrapper(const Container *val)
           : object(val) {
-      }
-      JSONConstWrapper(std::nullptr_t) {}
+    __builtin_trap() /* STUB: not implemented */;
+}
+      JSONConstWrapper(std::nullptr_t) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       [[nodiscard]] Container::const_iterator begin() const noexcept {
-        return object ? object->begin() : typename Container::const_iterator();
-      }
-      [[nodiscard]] Container::const_iterator end() const noexcept { return object ? object->end() : typename Container::const_iterator(); }
+    __builtin_trap() /* STUB: not implemented */;
+}
+      [[nodiscard]] Container::const_iterator end() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     JSON() = default;
-    JSON(std::nullptr_t) {}
+    JSON(std::nullptr_t) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     explicit JSON(Class type)
         : internal(type) {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     JSON(initializer_list<JSON> list)
         : internal(Class::Object) {
-      for (auto i = list.begin(), e = list.end();
-           i != e;
-           std::advance(i, 2)) {
-        operator[](i->to_string()) = *std::next(i);
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<typename T>
     explicit JSON(T b, typename enable_if<is_same<T, bool>::value>::type * = nullptr) noexcept
         : internal(static_cast<bool>(b)) {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<typename T>
     explicit JSON(T i, typename enable_if<is_integral<T>::value && !is_same<T, bool>::value>::type * = nullptr) noexcept
         : internal(static_cast<std::int64_t>(i)) {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<typename T>
     explicit JSON(T f, typename enable_if<is_floating_point<T>::value>::type * = nullptr) noexcept
         : internal(static_cast<double>(f)) {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<typename T>
     explicit JSON(T s, typename enable_if<is_convertible<T, std::string>::value>::type * = nullptr)
         : internal(static_cast<std::string>(s)) {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static JSON Load(const std::string &);
 
-    JSON &operator[](const std::string &key) { return internal.Map().operator[](key); }
+    JSON &operator[](const std::string &key) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     JSON &operator[](const size_t index) {
-      auto &vec = internal.Vector();
-      if (index >= vec.size()) {
-        vec.resize(index + 1);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-      return vec.operator[](index);
-    }
-
-    JSON &at(const std::string &key) { return operator[](key); }
+    JSON &at(const std::string &key) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     const JSON &at(const std::string &key) const {
-      return internal.visit_or<Class::Object>([&](const auto &m) -> const JSON & { return m.at(key); },
-                                              []() -> const JSON & { throw std::range_error("Not an object, no keys"); });
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    JSON &at(size_t index) { return operator[](index); }
+    JSON &at(size_t index) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     const JSON &at(size_t index) const {
-      return internal.visit_or<Class::Array>([&](const auto &m) -> const JSON & { return m.at(index); },
-                                             []() -> const JSON & { throw std::range_error("Not an array, no indexes"); });
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     auto length() const noexcept {
-      return internal.visit_or<Class::Array>([&](const auto &m) { return static_cast<int>(m.size()); }, []() { return -1; });
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool has_key(const std::string &key) const noexcept {
-      return internal.visit_or<Class::Object>([&](const auto &m) { return m.count(key) != 0; }, []() { return false; });
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     int size() const noexcept {
-      if (auto m = internal.Map(); m != nullptr) {
-        return static_cast<int>(m->size());
-      }
-      if (auto v = internal.Vector(); v != nullptr) {
-        return static_cast<int>(v->size());
-      } else {
-        return -1;
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    Class JSONType() const noexcept { return internal.type(); }
+    Class JSONType() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// Functions for getting primitives from the JSON object.
-    bool is_null() const noexcept { return internal.type() == Class::Null; }
+    bool is_null() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     std::string to_string() const noexcept {
-      return internal.visit_or<Class::String>([](const auto &o) { return o; }, []() { return std::string{}; });
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     double to_float() const noexcept {
-      return internal.visit_or<Class::Floating>([](const auto &o) { return o; }, []() { return double{}; });
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     std::int64_t to_int() const noexcept {
-      return internal.visit_or<Class::Integral>([](const auto &o) { return o; }, []() { return std::int64_t{}; });
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     bool to_bool() const noexcept {
-      return internal.visit_or<Class::Boolean>([](const auto &o) { return o; }, []() { return false; });
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     JSONWrapper<chaiscript::utility::QuickFlatMap<std::string, JSON>> object_range() {
-      return std::get_if<static_cast<std::size_t>(Class::Object)>(&internal.d);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     JSONWrapper<std::vector<JSON>> array_range() { return std::get_if<static_cast<std::size_t>(Class::Array)>(&internal.d); }
 
@@ -348,253 +372,45 @@ namespace chaiscript::json {
 
   struct JSONParser {
     static bool isspace(const char c) noexcept {
-#ifdef CHAISCRIPT_MSVC
-// MSVC warns on these line in some circumstances
-#pragma warning(push)
-#pragma warning(disable : 6330)
-#endif
-      return ::isspace(c) != 0;
-#ifdef CHAISCRIPT_MSVC
-#pragma warning(pop)
-#endif
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static void consume_ws(const std::string &str, size_t &offset) {
-      while (isspace(str.at(offset)) && offset <= str.size()) {
-        ++offset;
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static JSON parse_object(const std::string &str, size_t &offset) {
-      JSON Object(JSON::Class::Object);
-
-      ++offset;
-      consume_ws(str, offset);
-      if (str.at(offset) == '}') {
-        ++offset;
-        return Object;
-      }
-
-      for (; offset < str.size();) {
-        JSON Key = parse_next(str, offset);
-        consume_ws(str, offset);
-        if (str.at(offset) != ':') {
-          throw std::runtime_error(std::string("JSON ERROR: Object: Expected colon, found '") + str.at(offset) + "'\n");
-        }
-        consume_ws(str, ++offset);
-        JSON Value = parse_next(str, offset);
-        Object[Key.to_string()] = Value;
-
-        consume_ws(str, offset);
-        if (str.at(offset) == ',') {
-          ++offset;
-          continue;
-        } else if (str.at(offset) == '}') {
-          ++offset;
-          break;
-        } else {
-          throw std::runtime_error(std::string("JSON ERROR: Object: Expected comma, found '") + str.at(offset) + "'\n");
-        }
-      }
-
-      return Object;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static JSON parse_array(const std::string &str, size_t &offset) {
-      JSON Array(JSON::Class::Array);
-      size_t index = 0;
-
-      ++offset;
-      consume_ws(str, offset);
-      if (str.at(offset) == ']') {
-        ++offset;
-        return Array;
-      }
-
-      for (; offset < str.size();) {
-        Array[index++] = parse_next(str, offset);
-        consume_ws(str, offset);
-
-        if (str.at(offset) == ',') {
-          ++offset;
-          continue;
-        } else if (str.at(offset) == ']') {
-          ++offset;
-          break;
-        } else {
-          throw std::runtime_error(std::string("JSON ERROR: Array: Expected ',' or ']', found '") + str.at(offset) + "'\n");
-        }
-      }
-
-      return Array;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static JSON parse_string(const std::string &str, size_t &offset) {
-      std::string val;
-      for (char c = str.at(++offset); c != '\"'; c = str.at(++offset)) {
-        if (c == '\\') {
-          switch (str.at(++offset)) {
-            case '\"':
-              val += '\"';
-              break;
-            case '\\':
-              val += '\\';
-              break;
-            case '/':
-              val += '/';
-              break;
-            case 'b':
-              val += '\b';
-              break;
-            case 'f':
-              val += '\f';
-              break;
-            case 'n':
-              val += '\n';
-              break;
-            case 'r':
-              val += '\r';
-              break;
-            case 't':
-              val += '\t';
-              break;
-            case 'u': {
-              std::string hex_matches;
-              for (size_t i = 1; i <= 4; ++i) {
-                c = str.at(offset + i);
-                if ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')) {
-                  hex_matches += c;
-                } else {
-                  throw std::runtime_error(
-                      std::string("JSON ERROR: String: Expected hex character in unicode escape, found '") + c + "'");
-                }
-              }
-              offset += 4;
-              const auto ch = static_cast<std::uint32_t>(std::stoi(hex_matches, nullptr, 16));
-              if (chaiscript::utility::unicode::append_utf8(val, ch) == 0) {
-                throw std::runtime_error(std::string("JSON ERROR: String: Invalid 32 bit universal character"));
-              }
-            } break;
-            default:
-              val += '\\';
-              break;
-          }
-        } else {
-          val += c;
-        }
-      }
-      ++offset;
-      return JSON(val);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static JSON parse_number(const std::string &str, size_t &offset) {
-      std::string val, exp_str;
-      char c = '\0';
-      bool isDouble = false;
-      bool isNegative = false;
-      std::int64_t exp = 0;
-      bool isExpNegative = false;
-      if (offset < str.size() && str.at(offset) == '-') {
-        isNegative = true;
-        ++offset;
-      }
-      for (; offset < str.size();) {
-        c = str.at(offset++);
-        if (c >= '0' && c <= '9') {
-          val += c;
-        } else if (c == '.' && !isDouble) {
-          val += c;
-          isDouble = true;
-        } else {
-          break;
-        }
-      }
-      if (offset < str.size() && (c == 'E' || c == 'e')) {
-        c = str.at(offset++);
-        if (c == '-') {
-          isExpNegative = true;
-        } else if (c == '+') {
-          // do nothing
-        } else {
-          --offset;
-        }
-
-        for (; offset < str.size();) {
-          c = str.at(offset++);
-          if (c >= '0' && c <= '9') {
-            exp_str += c;
-          } else if (!isspace(c) && c != ',' && c != ']' && c != '}') {
-            throw std::runtime_error(std::string("JSON ERROR: Number: Expected a number for exponent, found '") + c + "'");
-          } else {
-            break;
-          }
-        }
-        exp = chaiscript::parse_num<std::int64_t>(exp_str) * (isExpNegative ? -1 : 1);
-      } else if (offset < str.size() && (!isspace(c) && c != ',' && c != ']' && c != '}')) {
-        throw std::runtime_error(std::string("JSON ERROR: Number: unexpected character '") + c + "'");
-      }
-      --offset;
-
-      if (isDouble) {
-        return JSON((isNegative ? -1 : 1) * chaiscript::parse_num<double>(val) * std::pow(10, exp));
-      } else {
-        if (!exp_str.empty()) {
-          return JSON((isNegative ? -1 : 1) * static_cast<double>(chaiscript::parse_num<std::int64_t>(val)) * std::pow(10, exp));
-        } else {
-          return JSON((isNegative ? -1 : 1) * chaiscript::parse_num<std::int64_t>(val));
-        }
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static JSON parse_bool(const std::string &str, size_t &offset) {
-      if (str.substr(offset, 4) == "true") {
-        offset += 4;
-        return JSON(true);
-      } else if (str.substr(offset, 5) == "false") {
-        offset += 5;
-        return JSON(false);
-      } else {
-        throw std::runtime_error(std::string("JSON ERROR: Bool: Expected 'true' or 'false', found '") + str.substr(offset, 5) + "'");
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static JSON parse_null(const std::string &str, size_t &offset) {
-      if (str.substr(offset, 4) != "null") {
-        throw std::runtime_error(std::string("JSON ERROR: Null: Expected 'null', found '") + str.substr(offset, 4) + "'");
-      }
-      offset += 4;
-      return JSON();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static JSON parse_next(const std::string &str, size_t &offset) {
-      char value;
-      consume_ws(str, offset);
-      value = str.at(offset);
-      switch (value) {
-        case '[':
-          return parse_array(str, offset);
-        case '{':
-          return parse_object(str, offset);
-        case '\"':
-          return parse_string(str, offset);
-        case 't':
-        case 'f':
-          return parse_bool(str, offset);
-        case 'n':
-          return parse_null(str, offset);
-        default:
-          if ((value <= '9' && value >= '0') || value == '-') {
-            return parse_number(str, offset);
-          }
-      }
-      throw std::runtime_error(std::string("JSON ERROR: Parse: Unexpected starting character '") + value + "'");
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   inline JSON JSON::Load(const std::string &str) {
-    size_t offset = 0;
-    return JSONParser::parse_next(str, offset);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 } // namespace chaiscript::json
 

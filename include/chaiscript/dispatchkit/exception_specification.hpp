@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -25,17 +27,15 @@ namespace chaiscript {
     protected:
       template<typename T>
       static void throw_type(const Boxed_Value &bv, const Dispatch_Engine &t_engine) {
-        try {
-          T t = t_engine.boxed_cast<T>(bv);
-          throw t;
-        } catch (const chaiscript::exception::bad_boxed_cast &) {
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     template<typename... T>
     struct Exception_Handler_Impl : Exception_Handler_Base {
-      void handle(const Boxed_Value &bv, const Dispatch_Engine &t_engine) override { (throw_type<T>(bv, t_engine), ...); }
+      void handle(const Boxed_Value &bv, const Dispatch_Engine &t_engine) override {
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   } // namespace detail
 
@@ -96,8 +96,8 @@ namespace chaiscript {
   /// \sa \ref exceptions
   template<typename... T>
   Exception_Handler exception_specification() {
-    return std::make_shared<detail::Exception_Handler_Impl<T...>>();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 } // namespace chaiscript
 
 #endif

@@ -14,21 +14,7 @@
 
 namespace chaiscript::dispatch::detail {
   template<typename Class, typename... Params>
-  Proxy_Function build_constructor_(Class (*)(Params...)) {
-    if constexpr (!std::is_copy_constructible_v<Class>) {
-      auto call = [](auto &&...param) { return std::make_shared<Class>(std::forward<decltype(param)>(param)...); };
-
-      return Proxy_Function(
-          chaiscript::make_shared<dispatch::Proxy_Function_Base,
-                                  dispatch::Proxy_Function_Callable_Impl<std::shared_ptr<Class>(Params...), decltype(call)>>(call));
-    } else if constexpr (true) {
-      auto call = [](auto &&...param) { return Class(std::forward<decltype(param)>(param)...); };
-
-      return Proxy_Function(
-          chaiscript::make_shared<dispatch::Proxy_Function_Base, dispatch::Proxy_Function_Callable_Impl<Class(Params...), decltype(call)>>(
-              call));
-    }
-  }
+  Proxy_Function build_constructor_(Class (*)(Params...)) { __builtin_trap() /* STUB: not implemented */; }
 } // namespace chaiscript::dispatch::detail
 
 namespace chaiscript {
@@ -44,10 +30,7 @@ namespace chaiscript {
   ///    chai.add(constructor<MyClass (int, float)>(), "MyClass");
   /// \endcode
   template<typename T>
-  Proxy_Function constructor() {
-    T *f = nullptr;
-    return (dispatch::detail::build_constructor_(f));
-  }
+  Proxy_Function constructor() { __builtin_trap() /* STUB: not implemented */; }
 } // namespace chaiscript
 
 #endif

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -38,11 +40,14 @@ namespace chaiscript {
         , m_flags((static_cast<unsigned int>(t_is_const) << is_const_flag) + (static_cast<unsigned int>(t_is_reference) << is_reference_flag)
                   + (static_cast<unsigned int>(t_is_pointer) << is_pointer_flag) + (static_cast<unsigned int>(t_is_void) << is_void_flag)
                   + (static_cast<unsigned int>(t_is_arithmetic) << is_arithmetic_flag)) {
-    }
+    
+}
 
     constexpr Type_Info() noexcept = default;
 
-    bool operator<(const Type_Info &ti) const noexcept { return m_type_info->before(*ti.m_type_info); }
+    bool operator<(const Type_Info &ti) const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     constexpr bool operator!=(const Type_Info &ti) const noexcept { return !(operator==(ti)); }
 
@@ -68,24 +73,18 @@ namespace chaiscript {
     constexpr bool is_pointer() const noexcept { return (m_flags & (1 << is_pointer_flag)) != 0; }
 
     const char *name() const noexcept {
-      if (!is_undef()) {
-        return m_type_info->name();
-      } else {
-        return "";
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     const char *bare_name() const noexcept {
-      if (!is_undef()) {
-        return m_bare_type_info->name();
-      } else {
-        return "";
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     constexpr const std::type_info *bare_type_info() const noexcept { return m_bare_type_info; }
 
-    void make_const() noexcept { m_flags |= (1 << is_const_flag); }
+    void make_const() noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     struct Unknown_Type {

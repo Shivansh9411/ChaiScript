@@ -47,58 +47,17 @@ namespace chaiscript::utility {
   void add_class(ModuleType &t_module,
                  const std::string &t_class_name,
                  const std::vector<chaiscript::Proxy_Function> &t_constructors,
-                 const std::vector<std::pair<chaiscript::Proxy_Function, std::string>> &t_funcs) {
-    t_module.add(chaiscript::user_type<Class>(), t_class_name);
-
-    for (const chaiscript::Proxy_Function &ctor : t_constructors) {
-      t_module.add(ctor, t_class_name);
-    }
-
-    for (const auto &fun : t_funcs) {
-      t_module.add(fun.first, fun.second);
-    }
-  }
+                 const std::vector<std::pair<chaiscript::Proxy_Function, std::string>> &t_funcs) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename Enum, typename ModuleType>
   typename std::enable_if<std::is_enum<Enum>::value, void>::type
   add_class(ModuleType &t_module,
             const std::string &t_class_name,
-            const std::vector<std::pair<typename std::underlying_type<Enum>::type, std::string>> &t_constants) {
-    t_module.add(chaiscript::user_type<Enum>(), t_class_name);
-
-    t_module.add(chaiscript::constructor<Enum()>(), t_class_name);
-    t_module.add(chaiscript::constructor<Enum(const Enum &)>(), t_class_name);
-
-    using namespace chaiscript::bootstrap::operators;
-    equal<Enum>(t_module);
-    not_equal<Enum>(t_module);
-    assign<Enum>(t_module);
-
-    t_module.add(chaiscript::fun([](const Enum &e, const int &i) { return e == i; }), "==");
-    t_module.add(chaiscript::fun([](const int &i, const Enum &e) { return i == e; }), "==");
-
-    for (const auto &constant : t_constants) {
-      t_module.add_global_const(chaiscript::const_var(Enum(constant.first)), constant.second);
-    }
-  }
+            const std::vector<std::pair<typename std::underlying_type<Enum>::type, std::string>> &t_constants) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename EnumClass, typename ModuleType>
   typename std::enable_if<std::is_enum<EnumClass>::value, void>::type
-  add_class(ModuleType &t_module, const std::string &t_class_name, const std::vector<std::pair<EnumClass, std::string>> &t_constants) {
-    t_module.add(chaiscript::user_type<EnumClass>(), t_class_name);
-
-    t_module.add(chaiscript::constructor<EnumClass()>(), t_class_name);
-    t_module.add(chaiscript::constructor<EnumClass(const EnumClass &)>(), t_class_name);
-
-    using namespace chaiscript::bootstrap::operators;
-    equal<EnumClass>(t_module);
-    not_equal<EnumClass>(t_module);
-    assign<EnumClass>(t_module);
-
-    for (const auto &constant : t_constants) {
-      t_module.add_global_const(chaiscript::const_var(EnumClass(constant.first)), constant.second);
-    }
-  }
+  add_class(ModuleType &t_module, const std::string &t_class_name, const std::vector<std::pair<EnumClass, std::string>> &t_constants) { __builtin_trap() /* STUB: not implemented */; }
 } // namespace chaiscript::utility
 
 #endif

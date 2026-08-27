@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -53,8 +55,8 @@ namespace chaiscript {
       }
 
       static inline std::uint32_t hash(const std::string &s) noexcept {
-        return hash(s.begin(), s.end());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     } // namespace fnv1a
 
     namespace jenkins_one_at_a_time {
@@ -85,8 +87,8 @@ namespace chaiscript {
       }
 
       static inline std::uint32_t hash(const std::string &s) noexcept {
-        return hash(s.begin(), s.end());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     } // namespace jenkins_one_at_a_time
 
     using fnv1a::hash;

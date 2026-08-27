@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -20,21 +22,26 @@ struct Stack_Vector {
 
   alignas(std::alignment_of_v<T>) char data[aligned_size * MaxSize];
 
-  [[nodiscard]] T &operator[](const std::size_t idx) noexcept { return *reinterpret_cast<T *>(&data + aligned_size * idx); }
+  [[nodiscard]] T &operator[](const std::size_t idx) noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   [[nodiscard]] const T &operator[](const std::size_t idx) const noexcept {
-    return *reinterpret_cast<const T *>(&data + aligned_size * idx);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template<typename... Param>
   T &emplace_back(Param &&...param) {
-    auto *p = new (&(*this)[m_size++]) T(std::forward<Param>(param)...);
-    return *p;
-  };
+    __builtin_trap() /* STUB: not implemented */;
+};
 
-  auto size() const noexcept { return m_size; };
+  auto size() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+};
 
-  void pop_back() noexcept(std::is_nothrow_destructible_v<T>) { (*this)[--m_size].~T(); }
+  void pop_back() noexcept(std::is_nothrow_destructible_v<T>) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   ~Stack_Vector() noexcept(std::is_nothrow_destructible_v<T>) {
     auto loc = m_size - 1;

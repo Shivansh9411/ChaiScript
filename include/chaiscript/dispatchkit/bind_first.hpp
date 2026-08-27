@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -21,8 +23,8 @@ namespace chaiscript {
 
     template<typename T>
     T *get_pointer(const std::reference_wrapper<T> &t) noexcept {
-      return &t.get();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<typename O, typename Ret, typename P1, typename... Param>
     constexpr auto bind_first(Ret (*f)(P1, Param...), O &&o) {
@@ -41,8 +43,8 @@ namespace chaiscript {
 
     template<typename O, typename Ret, typename P1, typename... Param>
     auto bind_first(const std::function<Ret(P1, Param...)> &f, O &&o) {
-      return [f, o = std::forward<O>(o)](Param... param) -> Ret { return f(o, std::forward<Param>(param)...); };
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<typename F, typename O, typename Ret, typename Class, typename P1, typename... Param>
     constexpr auto bind_first(const F &fo, O &&o, Ret (Class::*f)(P1, Param...) const) {

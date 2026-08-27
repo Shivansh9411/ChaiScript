@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -111,21 +113,13 @@ namespace chaiscript {
 
   template<typename B, typename D, typename... Arg>
   inline std::shared_ptr<B> make_shared(Arg &&...arg) {
-#ifdef CHAISCRIPT_USE_STD_MAKE_SHARED
-    return std::make_shared<D>(std::forward<Arg>(arg)...);
-#else
-    return std::shared_ptr<B>(static_cast<B *>(new D(std::forward<Arg>(arg)...)));
-#endif
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template<typename B, typename D, typename... Arg>
   inline std::unique_ptr<B> make_unique(Arg &&...arg) {
-#ifdef CHAISCRIPT_USE_STD_MAKE_SHARED
-    return std::make_unique<D>(std::forward<Arg>(arg)...);
-#else
-    return std::unique_ptr<B>(static_cast<B *>(new D(std::forward<Arg>(arg)...)));
-#endif
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   struct Build_Info {
     [[nodiscard]] constexpr static int version_major() noexcept { return chaiscript::version_major; }
@@ -135,16 +129,24 @@ namespace chaiscript {
     [[nodiscard]] constexpr static int version_patch() noexcept { return chaiscript::version_patch; }
 
     [[nodiscard]] static std::string version() {
-      return std::to_string(version_major()) + '.' + std::to_string(version_minor()) + '.' + std::to_string(version_patch());
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    [[nodiscard]] static std::string compiler_id() { return compiler_name() + '-' + compiler_version(); }
+    [[nodiscard]] static std::string compiler_id() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    [[nodiscard]] static std::string build_id() { return compiler_id() + (debug_build() ? "-Debug" : "-Release"); }
+    [[nodiscard]] static std::string build_id() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    [[nodiscard]] static std::string compiler_version() { return chaiscript::compiler_version; }
+    [[nodiscard]] static std::string compiler_version() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    [[nodiscard]] static std::string compiler_name() { return chaiscript::compiler_name; }
+    [[nodiscard]] static std::string compiler_name() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     [[nodiscard]] constexpr static bool debug_build() noexcept { return chaiscript::debug_build; }
   };
@@ -212,7 +214,9 @@ namespace chaiscript {
   }
 
   struct str_equal {
-    [[nodiscard]] bool operator()(const std::string &t_lhs, const std::string &t_rhs) const noexcept { return t_lhs == t_rhs; }
+    [[nodiscard]] bool operator()(const std::string &t_lhs, const std::string &t_rhs) const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
     template<typename LHS, typename RHS>
     [[nodiscard]] constexpr bool operator()(const LHS &t_lhs, const RHS &t_rhs) const noexcept {
       return std::equal(t_lhs.begin(), t_lhs.end(), t_rhs.begin(), t_rhs.end());
@@ -222,7 +226,9 @@ namespace chaiscript {
   };
 
   struct str_less {
-    [[nodiscard]] bool operator()(const std::string &t_lhs, const std::string &t_rhs) const noexcept { return t_lhs < t_rhs; }
+    [[nodiscard]] bool operator()(const std::string &t_lhs, const std::string &t_rhs) const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
     template<typename LHS, typename RHS>
     [[nodiscard]] constexpr bool operator()(const LHS &t_lhs, const RHS &t_rhs) const noexcept {
       return std::lexicographical_compare(t_lhs.begin(), t_lhs.end(), t_rhs.begin(), t_rhs.end());
@@ -268,11 +274,7 @@ namespace chaiscript {
   }
 
   [[nodiscard]] inline std::vector<Options> default_options() {
-#ifdef CHAISCRIPT_NO_DYNLOAD
-    return {Options::No_Load_Modules, Options::External_Scripts};
-#else
-    return {Options::Load_Modules, Options::External_Scripts};
-#endif
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 } // namespace chaiscript
 #endif

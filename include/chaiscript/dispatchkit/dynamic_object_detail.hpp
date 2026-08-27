@@ -43,10 +43,7 @@ namespace chaiscript {
             , m_type_name(std::move(t_type_name))
             , m_func(t_func)
             , m_doti(user_type<Dynamic_Object>())
-            , m_is_attribute(t_is_attribute) {
-          assert((t_func->get_arity() > 0 || t_func->get_arity() < 0)
-                 && "Programming error, Dynamic_Object_Function must have at least one parameter (this)");
-        }
+            , m_is_attribute(t_is_attribute) { __builtin_trap() /* STUB: not implemented */; }
 
         Dynamic_Object_Function(std::string t_type_name, const Proxy_Function &t_func, const Type_Info &t_ti, bool t_is_attribute = false)
             : Proxy_Function_Base(build_param_types(t_func->get_param_types(), t_ti), t_func->get_arity())
@@ -54,91 +51,38 @@ namespace chaiscript {
             , m_func(t_func)
             , m_ti(t_ti.is_undef() ? nullptr : new Type_Info(t_ti))
             , m_doti(user_type<Dynamic_Object>())
-            , m_is_attribute(t_is_attribute) {
-          assert((t_func->get_arity() > 0 || t_func->get_arity() < 0)
-                 && "Programming error, Dynamic_Object_Function must have at least one parameter (this)");
-        }
+            , m_is_attribute(t_is_attribute) { __builtin_trap() /* STUB: not implemented */; }
 
         Dynamic_Object_Function &operator=(const Dynamic_Object_Function) = delete;
         Dynamic_Object_Function(Dynamic_Object_Function &) = delete;
 
-        bool operator==(const Proxy_Function_Base &f) const noexcept override {
-          if (const auto *df = dynamic_cast<const Dynamic_Object_Function *>(&f)) {
-            return df->m_type_name == m_type_name && (*df->m_func) == (*m_func);
-          } else {
-            return false;
-          }
-        }
+        bool operator==(const Proxy_Function_Base &f) const noexcept override { __builtin_trap() /* STUB: not implemented */; }
 
-        bool is_attribute_function() const noexcept override { return m_is_attribute; }
+        bool is_attribute_function() const noexcept override { __builtin_trap() /* STUB: not implemented */; }
 
-        const std::string &dynamic_object_type_name() const noexcept override { return m_type_name; }
+        const std::string &dynamic_object_type_name() const noexcept override { __builtin_trap() /* STUB: not implemented */; }
 
-        bool call_match(const chaiscript::Function_Params &vals, const Type_Conversions_State &t_conversions) const noexcept override {
-          if (dynamic_object_typename_match(vals, m_type_name, m_ti, t_conversions)) {
-            return m_func->call_match(vals, t_conversions);
-          } else {
-            return false;
-          }
-        }
+        bool call_match(const chaiscript::Function_Params &vals, const Type_Conversions_State &t_conversions) const noexcept override { __builtin_trap() /* STUB: not implemented */; }
 
-        std::vector<Const_Proxy_Function> get_contained_functions() const override { return {m_func}; }
+        std::vector<Const_Proxy_Function> get_contained_functions() const override { __builtin_trap() /* STUB: not implemented */; }
 
       protected:
-        Boxed_Value do_call(const chaiscript::Function_Params &params, const Type_Conversions_State &t_conversions) const override {
-          if (dynamic_object_typename_match(params, m_type_name, m_ti, t_conversions)) {
-            return (*m_func)(params, t_conversions);
-          } else {
-            throw exception::guard_error();
-          }
-        }
+        Boxed_Value do_call(const chaiscript::Function_Params &params, const Type_Conversions_State &t_conversions) const override { __builtin_trap() /* STUB: not implemented */; }
 
-        bool compare_first_type(const Boxed_Value &bv, const Type_Conversions_State &t_conversions) const noexcept override {
-          return dynamic_object_typename_match(bv, m_type_name, m_ti, t_conversions);
-        }
+        bool compare_first_type(const Boxed_Value &bv, const Type_Conversions_State &t_conversions) const noexcept override { __builtin_trap() /* STUB: not implemented */; }
 
       private:
-        static std::vector<Type_Info> build_param_types(const std::vector<Type_Info> &t_inner_types, const Type_Info &t_objectti) {
-          std::vector<Type_Info> types(t_inner_types);
-
-          assert(types.size() > 1);
-          // assert(types[1].bare_equal(user_type<Boxed_Value>()));
-          // When the object type_info is undefined (ChaiScript-defined class), use
-          // Dynamic_Object so that dispatch priority scoring works correctly.
-          types[1] = t_objectti.is_undef() ? user_type<Dynamic_Object>() : t_objectti;
-          return types;
-        }
+        static std::vector<Type_Info> build_param_types(const std::vector<Type_Info> &t_inner_types, const Type_Info &t_objectti) { __builtin_trap() /* STUB: not implemented */; }
 
         bool dynamic_object_typename_match(const Boxed_Value &bv,
                                            const std::string &name,
                                            const std::unique_ptr<Type_Info> &ti,
-                                           const Type_Conversions_State &t_conversions) const noexcept {
-          if (bv.get_type_info().bare_equal(m_doti)) {
-            try {
-              const Dynamic_Object &d = boxed_cast<const Dynamic_Object &>(bv, &t_conversions);
-              return name == "Dynamic_Object" || Dynamic_Object::type_matches(d.get_type_name(), name);
-            } catch (const std::bad_cast &) {
-              return false;
-            }
-          } else {
-            if (ti) {
-              return bv.get_type_info().bare_equal(*ti);
-            } else {
-              return false;
-            }
-          }
-        }
+                                           const Type_Conversions_State &t_conversions) const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
         bool dynamic_object_typename_match(const chaiscript::Function_Params &bvs,
                                            const std::string &name,
                                            const std::unique_ptr<Type_Info> &ti,
-                                           const Type_Conversions_State &t_conversions) const noexcept {
-          if (!bvs.empty()) {
-            return dynamic_object_typename_match(bvs[0], name, ti, t_conversions);
-          } else {
-            return false;
-          }
-        }
+                                           const Type_Conversions_State &t_conversions) const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
         std::string m_type_name;
         Proxy_Function m_func;
@@ -158,44 +102,16 @@ namespace chaiscript {
         Dynamic_Object_Constructor(std::string t_type_name, const Proxy_Function &t_func)
             : Proxy_Function_Base(build_type_list(t_func->get_param_types()), t_func->get_arity() - 1)
             , m_type_name(std::move(t_type_name))
-            , m_func(t_func) {
-          assert((t_func->get_arity() > 0 || t_func->get_arity() < 0)
-                 && "Programming error, Dynamic_Object_Function must have at least one parameter (this)");
-        }
+            , m_func(t_func) { __builtin_trap() /* STUB: not implemented */; }
 
-        static std::vector<Type_Info> build_type_list(const std::vector<Type_Info> &tl) {
-          auto begin = tl.begin();
-          auto end = tl.end();
+        static std::vector<Type_Info> build_type_list(const std::vector<Type_Info> &tl) { __builtin_trap() /* STUB: not implemented */; }
 
-          if (begin != end) {
-            ++begin;
-          }
+        bool operator==(const Proxy_Function_Base &f) const noexcept override { __builtin_trap() /* STUB: not implemented */; }
 
-          return std::vector<Type_Info>(begin, end);
-        }
-
-        bool operator==(const Proxy_Function_Base &f) const noexcept override {
-          const Dynamic_Object_Constructor *dc = dynamic_cast<const Dynamic_Object_Constructor *>(&f);
-          return (dc != nullptr) && dc->m_type_name == m_type_name && (*dc->m_func) == (*m_func);
-        }
-
-        bool call_match(const chaiscript::Function_Params &vals, const Type_Conversions_State &t_conversions) const override {
-          std::vector<Boxed_Value> new_vals{Boxed_Value(Dynamic_Object(m_type_name))};
-          new_vals.insert(new_vals.end(), vals.begin(), vals.end());
-
-          return m_func->call_match(chaiscript::Function_Params{new_vals}, t_conversions);
-        }
+        bool call_match(const chaiscript::Function_Params &vals, const Type_Conversions_State &t_conversions) const override { __builtin_trap() /* STUB: not implemented */; }
 
       protected:
-        Boxed_Value do_call(const chaiscript::Function_Params &params, const Type_Conversions_State &t_conversions) const override {
-          auto bv = Boxed_Value(Dynamic_Object(m_type_name), true);
-          std::vector<Boxed_Value> new_params{bv};
-          new_params.insert(new_params.end(), params.begin(), params.end());
-
-          (*m_func)(chaiscript::Function_Params{new_params}, t_conversions);
-
-          return bv;
-        }
+        Boxed_Value do_call(const chaiscript::Function_Params &params, const Type_Conversions_State &t_conversions) const override { __builtin_trap() /* STUB: not implemented */; }
 
       private:
         const std::string m_type_name;

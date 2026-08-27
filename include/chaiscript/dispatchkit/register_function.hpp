@@ -19,42 +19,18 @@
 namespace chaiscript {
   namespace dispatch::detail {
     template<typename Obj, typename Param1, typename... Rest>
-    Param1 get_first_param(Function_Params<Param1, Rest...>, Obj &&obj) {
-      return static_cast<Param1>(std::forward<Obj>(obj));
-    }
+    Param1 get_first_param(Function_Params<Param1, Rest...>, Obj &&obj) { __builtin_trap() /* STUB: not implemented */; }
 
     template<typename Func, bool Is_Noexcept, bool Is_Member, bool Is_MemberObject, bool Is_Object, typename Ret, typename... Param>
-    auto make_callable_impl(Func &&func, Function_Signature<Ret, Function_Params<Param...>, Is_Noexcept, Is_Member, Is_MemberObject, Is_Object>) {
-      if constexpr (Is_MemberObject) {
-        // we now that the Param pack will have only one element, so we are safe expanding it here
-        return Proxy_Function(chaiscript::make_shared<dispatch::Proxy_Function_Base, dispatch::Attribute_Access<Ret, std::decay_t<Param>...>>(
-            std::forward<Func>(func)));
-      } else if constexpr (Is_Member) {
-        // TODO some kind of bug is preventing forwarding of this noexcept for the lambda
-        auto call = [func = std::forward<Func>(func)](auto &&obj, auto &&...param) /* noexcept(Is_Noexcept) */ -> decltype(auto) {
-          return ((get_first_param(Function_Params<Param...>{}, obj).*func)(std::forward<decltype(param)>(param)...));
-        };
-        return Proxy_Function(
-            chaiscript::make_shared<dispatch::Proxy_Function_Base, dispatch::Proxy_Function_Callable_Impl<Ret(Param...), decltype(call)>>(
-                std::move(call)));
-      } else {
-        return Proxy_Function(
-            chaiscript::make_shared<dispatch::Proxy_Function_Base, dispatch::Proxy_Function_Callable_Impl<Ret(Param...), std::decay_t<Func>>>(
-                std::forward<Func>(func)));
-      }
-    }
+    auto make_callable_impl(Func &&func, Function_Signature<Ret, Function_Params<Param...>, Is_Noexcept, Is_Member, Is_MemberObject, Is_Object>) { __builtin_trap() /* STUB: not implemented */; }
 
     // this version peels off the function object itself from the function signature, when used
     // on a callable object
     template<typename Func, typename Ret, typename Object, typename... Param, bool Is_Noexcept>
-    auto make_callable(Func &&func, Function_Signature<Ret, Function_Params<Object, Param...>, Is_Noexcept, false, false, true>) {
-      return make_callable_impl(std::forward<Func>(func), Function_Signature<Ret, Function_Params<Param...>, Is_Noexcept, false, false, true>{});
-    }
+    auto make_callable(Func &&func, Function_Signature<Ret, Function_Params<Object, Param...>, Is_Noexcept, false, false, true>) { __builtin_trap() /* STUB: not implemented */; }
 
     template<typename Func, typename Ret, typename... Param, bool Is_Noexcept, bool Is_Member, bool Is_MemberObject>
-    auto make_callable(Func &&func, Function_Signature<Ret, Function_Params<Param...>, Is_Noexcept, Is_Member, Is_MemberObject, false> fs) {
-      return make_callable_impl(std::forward<Func>(func), fs);
-    }
+    auto make_callable(Func &&func, Function_Signature<Ret, Function_Params<Param...>, Is_Noexcept, Is_Member, Is_MemberObject, false> fs) { __builtin_trap() /* STUB: not implemented */; }
   } // namespace dispatch::detail
 
   /// \brief Creates a new Proxy_Function object from a free function, member function or data member
@@ -78,9 +54,7 @@ namespace chaiscript {
   ///
   /// \sa \ref adding_functions
   template<typename T>
-  Proxy_Function fun(T &&t) {
-    return dispatch::detail::make_callable(std::forward<T>(t), dispatch::detail::function_signature(t));
-  }
+  Proxy_Function fun(T &&t) { __builtin_trap() /* STUB: not implemented */; }
 
   /// \brief Creates a new Proxy_Function object from an overloaded free function, with the
   ///        signature specified explicitly to disambiguate the overload.
@@ -94,9 +68,7 @@ namespace chaiscript {
   /// chai.add(chaiscript::fun<double(double)>(&overloaded), "overloaded");
   /// \endcode
   template<typename Sig, std::enable_if_t<std::is_function_v<Sig>, int> = 0>
-  Proxy_Function fun(std::type_identity_t<Sig> *f) {
-    return dispatch::detail::make_callable(f, dispatch::detail::function_signature(f));
-  }
+  Proxy_Function fun(std::type_identity_t<Sig> *f) { __builtin_trap() /* STUB: not implemented */; }
 
   /// \brief Creates a new Proxy_Function object from an overloaded member function, with the
   ///        signature specified explicitly to disambiguate the overload.
@@ -115,9 +87,7 @@ namespace chaiscript {
   /// chai.add(chaiscript::fun<int() const>(&MyClass::const_overloaded), "const_overloaded");
   /// \endcode
   template<typename Sig, typename Class, std::enable_if_t<std::is_function_v<Sig>, int> = 0>
-  Proxy_Function fun(std::type_identity_t<Sig> Class::*f) {
-    return dispatch::detail::make_callable(f, dispatch::detail::function_signature(f));
-  }
+  Proxy_Function fun(std::type_identity_t<Sig> Class::*f) { __builtin_trap() /* STUB: not implemented */; }
 
   /// \brief Creates a new Proxy_Function object from a free function, member function or data member and binds the first parameter of it
   /// \param[in] t Function / member to expose
@@ -138,9 +108,7 @@ namespace chaiscript {
   ///
   /// \sa \ref adding_functions
   template<typename T, typename Q>
-  Proxy_Function fun(T &&t, const Q &q) {
-    return fun(detail::bind_first(std::forward<T>(t), q));
-  }
+  Proxy_Function fun(T &&t, const Q &q) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace chaiscript
 

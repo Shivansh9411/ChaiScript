@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // This file is distributed under the BSD License.
 // See "license.txt" for details.
 // Copyright 2009-2012, Jonathan Turner (jonathan@emptycrate.com)
@@ -20,7 +22,9 @@ namespace chaiscript {
       class bad_any_cast : public std::bad_cast {
       public:
         /// \brief Description of what error occurred
-        const char *what() const noexcept override { return "bad any cast"; }
+        const char *what() const noexcept override {
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     } // namespace exception
 
@@ -29,7 +33,8 @@ namespace chaiscript {
       struct Data {
         constexpr explicit Data(const std::type_info &t_type) noexcept
             : m_type(t_type) {
-        }
+    
+}
 
         Data &operator=(const Data &) = delete;
 
@@ -37,7 +42,9 @@ namespace chaiscript {
 
         virtual void *data() noexcept = 0;
 
-        const std::type_info &type() const noexcept { return m_type; }
+        const std::type_info &type() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         virtual std::unique_ptr<Data> clone() const = 0;
         const std::type_info &m_type;
@@ -48,11 +55,16 @@ namespace chaiscript {
         explicit Data_Impl(T t_type)
             : Data(typeid(T))
             , m_data(std::move(t_type)) {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-        void *data() noexcept override { return &m_data; }
+        void *data() noexcept override {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-        std::unique_ptr<Data> clone() const override { return std::make_unique<Data_Impl<T>>(m_data); }
+        std::unique_ptr<Data> clone() const override {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         Data_Impl &operator=(const Data_Impl &) = delete;
 
@@ -69,44 +81,37 @@ namespace chaiscript {
 
       Any(const Any &t_any)
           : m_data(t_any.empty() ? nullptr : t_any.m_data->clone()) {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template<typename ValueType, typename = std::enable_if_t<!std::is_same_v<Any, std::decay_t<ValueType>>>>
       explicit Any(ValueType &&t_value)
           : m_data(std::make_unique<Data_Impl<std::decay_t<ValueType>>>(std::forward<ValueType>(t_value))) {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       Any &operator=(const Any &t_any) {
-        Any copy(t_any);
-        swap(copy);
-        return *this;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template<typename ToType>
       ToType &cast() const {
-        if (m_data && typeid(ToType) == m_data->type()) {
-          return *static_cast<ToType *>(m_data->data());
-        } else {
-          throw chaiscript::detail::exception::bad_any_cast();
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // modifiers
       Any &swap(Any &t_other) {
-        std::swap(t_other.m_data, m_data);
-        return *this;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // queries
-      bool empty() const noexcept { return !static_cast<bool>(m_data); }
+      bool empty() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       const std::type_info &type() const noexcept {
-        if (m_data) {
-          return m_data->type();
-        } else {
-          return typeid(void);
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
   } // namespace detail
